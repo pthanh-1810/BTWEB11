@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT Spring Boot 3 Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 90%;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .status {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .endpoints {
+            margin-bottom: 2rem;
+        }
+        
+        .endpoints h2 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .endpoint-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .endpoint-group h3 {
+            color: #555;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .endpoint {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .method {
+            background: #007bff;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .method.post {
+            background: #28a745;
+        }
+        
+        .method.get {
+            background: #17a2b8;
+        }
+        
+        .url {
+            font-family: 'Courier New', monospace;
+            color: #333;
+            flex-grow: 1;
+            margin-left: 1rem;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        .btn.secondary {
+            background: #6c757d;
+        }
+        
+        .btn.secondary:hover {
+            background: #545b62;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .info h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .info ul {
+            margin-left: 1.5rem;
+        }
+        
+        .info li {
+            margin-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 JWT Spring Boot 3</h1>
+            <p>Authentication & Authorization Demo</p>
+        </div>
+        
+        <div class="status">
+            ✅ Server is running on <strong>http://localhost:8005</strong>
+        </div>
+        
+        <div class="endpoints">
+            <h2>📋 Available API Endpoints</h2>
+            
+            <div class="endpoint-group">
+                <h3>🔓 Public Endpoints</h3>
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <span class="url">/api/auth/register</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <span class="url">/api/auth/login</span>
+                </div>
+            </div>
+            
+            <div class="endpoint-group">
+                <h3>🔒 Protected Endpoints (Require JWT Token)</h3>
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <span class="url">/api/auth/me</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <span class="url">/api/users/me</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <span class="url">/api/admin/dashboard</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="/h2-console" class="btn secondary" target="_blank">🗄️ H2 Database Console</a>
+            <a href="/api/auth/register" class="btn" target="_blank">📝 Test Register API</a>
+            <a href="/api/auth/login" class="btn" target="_blank">🔑 Test Login API</a>
+        </div>
+        
+        <div class="info">
+            <h3>📖 How to Test:</h3>
+            <ul>
+                <li>Use <strong>Postman</strong> or any API client to test the endpoints</li>
+                <li>First register a new user with POST /api/auth/register</li>
+                <li>Then login with POST /api/auth/login to get JWT token</li>
+                <li>Use the JWT token in Authorization header for protected endpoints</li>
+                <li>Check H2 Console to see the database tables and data</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
